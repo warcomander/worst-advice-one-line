@@ -17,10 +17,16 @@ LINE = (
 
 
 def check_line(text):
-    """Gate conditions: UTF-8 text of 1 to 140 characters, not only space."""
+    """Gate conditions: UTF-8 text of 1 to 140 characters, not only space.
+
+    The judge reads exactly this one line, so it must also name the
+    advice and its giver before the damage lands in the final clause.
+    """
     assert 1 <= len(text) <= 140, len(text)
     assert text.strip()
     assert "\n" not in text
+    assert "said Mum" in text
+    assert text.endswith("car park alone.")
     return text
 
 
